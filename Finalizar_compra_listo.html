@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Proceso de compra</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Columna izquierda */
+    .form-container {
+      flex: 2;
+      padding: 40px;
+    }
+
+    h2 {
+      margin-bottom: 5px;
+      font-size: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .row .form-group {
+      flex: 1;
+    }
+
+    .notice {
+      font-size: 13px;
+      background: #f7f7f7;
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .checkbox {
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .checkbox input {
+      margin-right: 5px;
+    }
+
+    .warning {
+      font-size: 12px;
+      color: red;
+      margin-top: -8px;
+      margin-bottom: 10px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #f2f2f2;
+      color: #333;
+    }
+
+    .btn-primary {
+      background: #666;
+      color: white;
+    }
+
+    /* Columna derecha */
+    .summary-container {
+      flex: 1;
+      border-left: 1px solid #eee;
+      padding: 40px 20px;
+    }
+
+    .summary-logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .summary-logo img {
+      max-width: 120px;
+    }
+
+    .product {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .product img {
+      width: 80px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .product-details {
+      font-size: 14px;
+    }
+
+    .summary-total {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Formulario -->
+    <div class="form-container">
+      <h2>Proceso de compra</h2>
+      <p><strong>Ingreso de datos</strong></p>
+
+      <div class="form-group">
+        <input type="email" placeholder="Correo electrónico (obligatorio)">
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <input type="text" placeholder="Nombre (obligatorio)">
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="Apellidos (obligatorio)">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <input type="text" placeholder="Cédula/NIT (obligatorio)">
+      </div>
+
+      <div class="form-group">
+        <input type="text" placeholder="Dirección (obligatorio)">
+      </div>
+
+      <div class="form-group">
+        <input type="text" placeholder="Casa, apartamento, etc (opcional)">
+      </div>
+
+      <div class="form-group">
+        <input type="tel" placeholder="Teléfono (obligatorio)">
+      </div>
+
+      <div class="notice">
+        ¡Llevando nuestros servicios a cada rincón de Colombia! Si tu región no figura en la lista, ten paciencia. Estamos trabajando arduamente para que nuestros servicios estén disponibles en todo el país.
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <select>
+            <option>Departamento (obligatorio)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select>
+            <option>Ciudad (obligatorio)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checkbox">
+        <input type="checkbox" id="autorizo">
+        <label for="autorizo">Autorizo el tratamiento de mis <strong>Datos personales</strong></label>
+      </div>
+      <p class="warning">¡Recuerda realizar la aceptación del tratamiento de datos!</p>
+
+      <div class="actions">
+        <a href="pago_listo.html"><button class="btn btn-secondary" onclick="window.location.href='pago.html'">Volver</button></a>
+        <a href="Volante_de_pago_listo.html"><button class="btn btn-primary" onclick="window.location.href='Volante de pago.html'">Continuar</button></a>
+      </div>
+    </div>
+
+    <!-- Resumen de pedido -->
+    
+      <div class="summary-total">
+        <span>Resumen de pedido</span>
+        <span>$ 0 </span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

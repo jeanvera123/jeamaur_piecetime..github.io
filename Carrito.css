@@ -1,0 +1,189 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f6f6;
+}
+
+.accessibility-toolbar {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 8px 5%;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-user #dark-mode-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    transition: transform 0.2s;
+}
+
+.search-user #dark-mode-toggle:hover {
+    transform: scale(1.1);
+}
+
+.accessibility-toolbar button:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.05);
+}
+/* ==================== Header y Navegación ==================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 5%;
+    background-color: var(--secondary-color);
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.search-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-user input {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.search-user img {
+    height: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.search-user img:hover {
+    transform: scale(1.1);
+}
+
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+nav span {
+  margin-left: 20px;
+  color: #555;
+}
+
+.secure {
+  color: green;
+  font-weight: bold;
+}
+
+main {
+  display: flex;
+  padding: 20px;
+  gap: 30px;
+}
+
+.productos {
+  flex: 3;
+}
+
+.item {
+  background: white;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.item img {
+  width: 100px;
+  border-radius: 4px;
+}
+
+.info h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.vendido {
+  color: orange;
+  font-weight: bold;
+}
+
+.precio {
+  color: black;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.precio-descuento {
+  color: red;
+  font-weight: bold;
+}
+
+.tachado {
+  text-decoration: line-through;
+  color: #888;
+  margin-left: 10px;
+}
+
+.descuento {
+  background: #ffd3d3;
+  color: red;
+  padding: 2px 6px;
+  margin-left: 10px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.acciones {
+  margin-left: auto;
+  align-self: center;
+}
+
+.resumen {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.resumen h3 {
+  margin-top: 0;
+}
+
+button {
+  background: black;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.pagos {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.logos img {
+  height: 32px;
+  margin: 5px;
+}
+

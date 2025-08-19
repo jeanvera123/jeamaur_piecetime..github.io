@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gestion de devolución-Jeamaur Piecetimes</title>
+    <link rel="stylesheet" href="estilosbase.css" />
+    <link rel="icon" type="image/png" href="https://img.icons8.com/m_outlined/512/FFFFFF/clock.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f9fafb;
+      color: #333;
+    }
+
+    /* Encabezado */
+    .header {
+      text-align: center;
+      padding: 50px 20px 30px;
+    }
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #0a2540;
+    }
+    .header p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Formulario de devoluciones */
+    .returns {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .returns h2 {
+      text-align: center;
+      color: #0a2540;
+      margin-bottom: 20px;
+    }
+    .returns form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .returns label {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    .returns input, 
+    .returns select, 
+    .returns textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    .returns button {
+      background: #0a2540;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .returns button:hover {
+      background: #133b63;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0a2540;
+      color: #fff;
+      padding: 40px 20px;
+      margin-top: 50px;
+    }
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .footer h3 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    .footer ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer ul li {
+      margin: 8px 0;
+    }
+    .footer ul li a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer ul li a:hover {
+      color: #ffd700;
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="header">
+    <h1>Gestión de Devoluciones</h1>
+    <p>Completa el siguiente formulario para solicitar la devolución de tu pedido.</p>
+  </header>
+
+  <!-- Formulario de devoluciones -->
+  <section class="returns">
+    <h2>Formulario de Devolución</h2>
+    <form>
+      <div>
+        <label for="name">Nombre completo</label>
+        <input type="text" id="name" name="name" placeholder="Escribe tu nombre" required>
+      </div>
+      <div>
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="" required>
+      </div>
+      <div>
+        <label for="order">Nombre del pedido</label>
+        <input type="text" id="order" name="order" placeholder="" required>
+      </div>
+      <div>
+        <label for="reason">Motivo de la devolución</label>
+        <select id="reason" name="reason" required>
+          <option value="">Selecciona una opción</option>
+          <option value="defectuoso">Producto defectuoso</option>
+          <option value="talla">Talla equivocada</option>
+          <option value="cambio">Quiero un cambio</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <div>
+        <label for="details">Detalles adicionales</label>
+        <textarea id="details" name="details" rows="4" placeholder="Escribe aquí los detalles de tu devolución..."></textarea>
+      </div>
+      <button type="submit">Enviar Solicitud</button>
+    </form>
+  </section>
+
+   <footer>
+        <div class="logo-footer">
+            <h3>Jeamaur Piecetimes</h3>
+            <img src="https://i.postimg.cc/MHN3fXVN/logo1.png" alt="Logo de Jeamaur" style="width: 200px; height: auto;" />
+            <div class="social-icons">
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" style="width: 24px; height: 24px;"></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram" style="width: 24px; height: 24px;"></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="Twitter" style="width: 24px; height: 24px;"></a>
+            </div>
+        </div>
+        <div>
+            <h3>Enlaces Rápidos</h3>
+            <a href="index.html">Inicio</a>
+            <a href="#">Colección</a>
+            <a href="#">Accesorios</a>
+            <a href="contactos.html">Contacto</a>
+        </div>
+        <div>
+            <h3>Atención al Cliente</h3>
+            <a href="preguntas frecuentes.html">Preguntas Frecuentes</a>
+            <a href="devoluciones.html">Envíos y Devoluciones</a>
+            <a href="politica de privacidad.html">Política de Privacidad</a>
+        </div>
+        <p class="copyright">© 2025 Jeamaur Piecetimes. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

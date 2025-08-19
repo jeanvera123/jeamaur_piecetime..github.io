@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Volante de Pago </title>
+  <style>
+    :root{
+      --blue-900:#0a2a43;
+      --blue-700:#144a75;
+      --blue-600:#1c5d94;
+      --blue-500:#2b76b8;
+      --blue-100:#e8f2fb;
+      --ink:#1e293b;
+      --muted:#64748b;
+      --paper:#ffffff;
+      --ok:#11a36a;
+      --danger:#c0392b;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#f3f6fb;color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial,"Apple Color Emoji","Segoe UI Emoji"}
+
+    /* Layout hoja A4 */
+    .sheet{
+      width: 210mm; min-height: 297mm;
+      background: var(--paper);
+      margin: 16px auto; padding: 22mm 18mm;
+      box-shadow: 0 10px 30px rgba(2,22,55,.12);
+      border-radius: 10px;
+    }
+    @media print{
+      body{background:var(--paper)}
+      .sheet{box-shadow:none;margin:0;padding:18mm}
+      .no-print{display:none !important}
+    }
+    @page{size:A4;margin:12mm}
+
+    /* Encabezado */
+    .header{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background: linear-gradient(135deg,var(--blue-600),var(--blue-500));
+      display:grid;place-items:center;color:white;font-weight:700;font-size:20px;
+      box-shadow:0 6px 14px rgba(32,94,168,.25)
+    }
+    .brand h1{margin:0;font-size:20px;color:var(--blue-900)}
+    .brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+
+    .badge{margin-left:auto;background:var(--blue-100);color:var(--blue-700);
+      font-weight:600;border:1px solid #d5e7fb;padding:6px 10px;border-radius:999px}
+
+    /* Bloques de info */
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 12px}
+    .card{border:1px solid #e6eef8;border-radius:10px;overflow:hidden}
+    .card .title{background:linear-gradient(180deg,#f3f9ff,#eaf3fe);color:var(--blue-700);
+      font-weight:700;padding:10px 12px;border-bottom:1px solid #dfeaf8}
+    .card .content{padding:12px}
+    .row{display:flex;gap:10px;margin:4px 0}
+    .row b{width:42%;color:var(--muted)}
+
+    /* Tabla percepciones/deducciones */
+    table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:6px}
+    thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left}
+    tbody tr{background:#f8fbff}
+    tbody tr td{padding:10px 12px;border-top:1px solid #e6eef8;border-bottom:1px solid #e6eef8}
+    tbody tr td:first-child{border-left:1px solid #e6eef8;border-radius:8px 0 0 8px}
+    tbody tr td:last-child{border-right:1px solid #e6eef8;border-radius:0 8px 8px 0}
+    td.amount{text-align:right;font-variant-numeric: tabular-nums;}
+    .pos{color:var(--ok);}
+    .neg{color:var(--danger);}
+
+    /* Totales */
+    .totals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+    .totals .box{border:1px dashed #d6e6f7;border-radius:10px;padding:12px}
+    .totals .line{display:flex;justify-content:space-between;margin:6px 0}
+    .totals .neto{background:linear-gradient(135deg,var(--blue-600),var(--blue-500));
+      color:white;border:none}
+    .totals .neto .line{margin:2px 0}
+    .neto .value{font-size:20px;font-weight:800}
+
+    /* Pie */
+    .footer{display:flex;gap:12px;align-items:center;margin-top:20px;color:var(--muted);font-size:12px}
+    .barcode{height:40px;flex:1;background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px);opacity:.35;border-radius:4px}
+
+    /* Botonera */
+    .actions{display:flex;gap:10px;margin:10px 0 0}
+    .btn{border:none;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .btn.print{background:var(--blue-600);color:#fff}
+    .btn.fill{background:#eef5ff;color:var(--blue-700)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .sheet{width:auto;margin:0;min-height:auto;border-radius:0}
+      .grid,.totals{grid-template-columns:1fr}
+      .row b{width:48%}
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet" role="document" aria-label="Volante de pago">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">JP</div>
+        <div>
+          <h1>Jeamaur Piecetimes S.A.S.</h1>
+          <p>NIT 900.123.456-7 • Calle 123 #45-67 • Miami, Estados unidos</p>
+        </div>
+      </div>
+      <span class="badge">Volante de pago </span>
+    </header>
+
+    <section class="grid" aria-label="Resumen de periodo y empleado">
+      <article class="card">
+        <div class="title">Datos del empleado</div>
+        <div class="content">
+          <div class="row"><b>Nombre</b><span>Bling bling</span></div>
+          <div class="row"><b>Documento</b><span>CC 1.234.567.890</span></div>
+          <div class="row"><b>Cargo</b><span>Asesor de Ventas </span></div>
+          <div class="row"><b>Centro de costo</b><span>Miami- Estados unidos </span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="title">Periodo de pago</div>
+        <div class="content">
+          <div class="row"><b>Periodo</b><span>01–10 agosto  2025</span></div>
+          <div class="row"><b>Fecha de pago</b><span>31/07/2025</span></div>
+          <div class="row"><b>Banco</b><span>Bancolombia • Cuenta Ahorros **** 9823</span></div>
+          <div class="row"><b>Jornada</b><span>Tiempo completo (48h)</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section aria-label="Detalle de devengos y deducciones">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:46%">Concepto</th>
+            <th>Base</th>
+            <th>Cant.</th>
+            <th>Tarifa</th>
+            <th class="amount">Devengos</th>
+            <th class="amount">Deducciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Salario básico</td>
+            <td>$ 60.000</td>
+            <td>1,00</td>
+            <td>—</td>
+            <td class="amount pos">$ 70.000</td>
+            <td class="amount">—</td>
+          </tr>
+          <tr>
+            <td>Auxilio de transporte</td>
+            <td>$ 162.000</td>
+            <td>1,00</td>
+            <td>—</td>
+            <td class="amount pos">$ 162.000</td>
+            <td class="amount">—</td>
+          </tr>
+          <tr>
+            <td>Comisiones por ventas</td>
+            <td>$ 20.000</td>
+            <td>1,00</td>
+            <td>2%</td>
+            <td class="amount pos">$ 160.000</td>
+            <td class="amount">—</td>
+          </tr>
+          <tr>
+            <td>Salud (Empleado)</td>
+            <td>$ 30.000</td>
+            <td>1,00</td>
+            <td>4%</td>
+            <td class="amount">—</td>
+            <td class="amount neg">$ 128.000</td>
+          </tr>
+          <tr>
+            <td>Pensión (Empleado)</td>
+            <td>$ 60.000</td>
+            <td>1,00</td>
+            <td>4%</td>
+            <td class="amount">—</td>
+            <td class="amount neg">$ 128.000</td>
+          </tr>
+          <tr>
+            <td>Fondo de Solidaridad Pensional</td>
+            <td>$ 3.200.000</td>
+            <td>1,00</td>
+            <td>1%</td>
+            <td class="amount">—</td>
+            <td class="amount neg">$ 32.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="totals" aria-label="Totales">
+      <div class="box">
+        <div class="line"><span>Devengos</span><strong>$ 600</strong></div>
+        <div class="line"><span>Deducciones</span><strong>$ 300.000</strong></div>
+        <div class="line"><span>Base prestaciones</span><strong>$ 60.000</strong></div>
+      </div>
+      <div class="box neto">
+        <div class="line"><span>Pago Neto</span><span class="value">$ 45.000</span></div>
+        <div class="line"><span>Observaciones</span><span>Incluye comisiones del mes</span></div>
+      </div>
+    </section>
+
+
+    
+  </script>
+</body>
+</html>

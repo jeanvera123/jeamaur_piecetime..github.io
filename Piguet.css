@@ -1,0 +1,580 @@
+/* ==================== Estilos Base y Variables ==================== */
+:root {
+    --primary-color: #1e3a5f;
+    --secondary-color: #f4f3f3;
+    --text-color: #333;
+    --background-color: #ffffff;
+    --font-size-base: 16px;
+}
+
+html {
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin: 40px 0 20px 0;
+}
+
+/* ==================== Barra de Herramientas de Accesibilidad ==================== */
+.accessibility-toolbar {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 8px 5%;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-user #dark-mode-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    transition: transform 0.2s;
+}
+
+.search-user #dark-mode-toggle:hover {
+    transform: scale(1.1);
+}
+
+.accessibility-toolbar button:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.05);
+}
+
+/* ==================== Estilos del Modo Oscuro ==================== */
+body.dark-mode {
+    --primary-color: #5d8aff;
+    --secondary-color: #2a2a2a;
+    --text-color: #e0e0e0;
+    --background-color: #121212;
+}
+
+body.dark-mode header,
+body.dark-mode footer,
+body.dark-mode .section.info {
+    background-color: #1e1e1e;
+    border-color: #333;
+    box-shadow: none;
+}
+
+body.dark-mode .menu {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode .menu a {
+    color: #e0e0e0;
+}
+
+body.dark-mode .menu a:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+body.dark-mode .producto p {
+    color: #f0f0f0;
+}
+
+body.dark-mode .reseña {
+    background-color: #2c2c2c;
+    border-left-color: var(--primary-color);
+}
+
+body.dark-mode .search-user input {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+/* ==================== Header y Navegación ==================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 5%;
+    background-color: var(--secondary-color);
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.search-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-user input {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.search-user img {
+    height: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.search-user img:hover {
+    transform: scale(1.1);
+}
+
+.menu {
+    background-color: #e9e8e8;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    border-bottom: 1px solid #ccc;
+    gap: 100px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #060707;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.menu a:hover {
+    color: var(--primary-color);
+    transform: scale(1.09);
+}
+
+/* ==================== Catálogo de productos ==================== */
+.catalogo-container {
+    display: flex;
+    padding: 20px;
+    gap: 40px;
+}
+
+.filtros {
+    width: 200px;
+    border-right: 1px solid #c7c4c4;
+    padding-right: 10px;
+}
+
+.filtros h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.filtros ul {
+    list-style: none;
+    padding: 0;
+}
+
+.filtros li {
+    margin-bottom: 5px;
+}
+
+.galeria {
+    flex-grow: 1;
+}
+
+.galeria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    padding: 20px;
+}
+
+.productos-grid .producto {
+    text-align: center;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.productos-grid .producto img {
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    object-fit: contain;
+}
+
+.productos-grid .producto img:hover {
+    transform: scale(1.05);
+}
+
+.galeria select {
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.btn-ai {
+    background: linear-gradient(45deg, #5d8aff, #a371f7);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 5px auto 0 auto;
+}
+
+.btn-ai:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(93, 138, 255, 0.4);
+}
+
+/* ==================== Footer ==================== */
+.reseñas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.reseña {
+    flex: 1;
+    min-width: 300px;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+    border-left: 5px solid var(--primary-color);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+footer {
+    background-color: #1e3a5f;
+    color: white;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    padding: 5px 5%;
+}
+
+.logo-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.logo-footer h3 {
+    margin: 10px;
+}
+
+footer a {
+    color: #e0e0e0;
+    display: block;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.social-icons {
+    display: flex;
+    gap: 80px;
+    margin-top: 14px;
+    height: 14px;
+}
+
+.copyright {
+    grid-column: 1 / 2;
+    text-align: left;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* ==================== Estilos del Chatbot y Modal de IA ==================== */
+#chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1001;
+}
+
+#chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+#chatbot-toggle:hover {
+    transform: scale(1.1);
+}
+
+#chatbot-window {
+    width: 320px;
+    height: 450px;
+    background: var(--background-color);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#chatbot-window.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+#chatbot-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+}
+
+#chatbot-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: var(--secondary-color);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-message {
+    padding: 8px 12px;
+    border-radius: 18px;
+    max-width: 80%;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.user-message {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.bot-message {
+    background-color: #e9e9eb;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+body.dark-mode .bot-message {
+    background-color: #444;
+    color: #eee;
+}
+
+#chatbot-input-container {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+#chatbot-input {
+    flex-grow: 1;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 10px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+#chatbot-send {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 15px;
+    margin-left: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--background-color);
+    color: var(--text-color);
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--text-color);
+}
+
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border-left-color: var(--primary-color);
+    animation: spin 1s ease infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* --- Diseño Responsivo (Media Queries) --- */
+@media (max-width: 768px) {
+    .menu {
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        flex-basis: 50%;
+        text-align: center;
+    }
+
+    .productos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .accessibility-toolbar {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .accessibility-toolbar button {
+        padding: 5px 8px;
+        font-size: 0.7rem;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu a {
+        padding: 12px 5px;
+        font-size: 0.9rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .productos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogo-container {
+        flex-direction: column;
+    }
+
+    .filtros {
+        width: auto;
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 20px;
+    }
+
+    .filtros ul {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    #chatbot-window {
+        width: 100vw;
+        height: 70vh;
+        bottom: 0;
+        right: 0;
+        border-radius: 0;
+    }
+
+    #chatbot-container {
+        bottom: 10px;
+        right: 10px;
+    }
+}

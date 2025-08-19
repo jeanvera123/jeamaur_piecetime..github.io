@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proceso de compra  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --b:#333; --g:#f5f5f5; --bd:#ddd; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Arial, sans-serif; color:#222; background:#fff; }
+    .container { display:flex; min-height:100vh; }
+    .left { flex:2; padding:40px 32px; }
+    .right { flex:1; border-left:1px solid #eee; padding:40px 24px; }
+    h2 { margin:0 0 6px; font-size:20px; }
+    .subtitle{ font-weight:700; margin-bottom:18px; }
+    .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .field{ margin-bottom:14px; }
+    .field label{ display:block; font-size:13px; margin:0 0 6px; color:#444; }
+    .field input, .field select{
+      width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:6px; font-size:14px;
+    }
+    .card-box{ background:#fafafa; border:1px solid var(--bd); padding:14px; border-radius:8px; margin-top:6px; }
+    .radios{ display:grid; gap:10px; margin:8px 0 14px; }
+    .radio{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border:1px solid var(--bd); border-radius:8px; padding:12px 14px; cursor:pointer;
+    }
+    .radio:hover{ border-color:#999; }
+    .actions{ display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+    .btn{ padding:12px 20px; border:none; border-radius:8px; cursor:pointer; font-size:14px; }
+    .btn-secondary{ background:#eee; }
+    .btn-primary{ background:#666; color:#fff; }
+    .logo{ text-align:center; margin-bottom:18px; }
+    .logo img{ max-width:120px; }
+    .product{ display:flex; gap:14px; align-items:center; }
+    .product img{ width:80px; border:1px solid #e5e5e5; border-radius:8px; }
+    .product .name{ font-weight:700; font-size:13px; line-height:1.35; }
+    .summary-total{ margin-top:14px; border:1px solid var(--bd); padding:10px 12px; border-radius:8px; display:flex; justify-content:space-between; }
+    @media (max-width: 980px){ .container{ flex-direction:column; } .right{ border-left:none; border-top:1px solid #eee; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- IZQUIERDA: cuenta y pago -->
+    <section class="left">
+      <h2>Proceso de compra</h2>
+      <div class="subtitle">Cuenta y forma de pago</div>
+
+      <!-- Cuenta -->
+      <div class="field">
+        <label for="correo">Correo electrónico de la cuenta (obligatorio)</label>
+        <input id="correo" type="email" placeholder="" required />
+      </div>
+
+      <!-- Método de pago -->
+      <div class="field">
+        <label>Método de pago</label>
+        <div class="radios">
+          <label class="radio">
+            <span><input type="radio" name="metodo" value="Tarjeta" checked /> Tarjeta crédito/débito</span>
+            <span>Procesado seguro</span>
+          </label>
+          <div class="card-box" id="cardBox">
+            <div class="grid2">
+              <div class="field"><label for="titular">Nombre en la tarjeta</label><input id="titular" type="text" placeholder=""></div>
+              <div class="field"><label for="numero">Número de tarjeta</label><input id="numero" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000"></div>
+              <div class="field"><label for="vence">Vencimiento (MM/AA)</label><input id="vence" placeholder="MM/AA"></div>
+              <div class="field"><label for="cvv">CVV</label><input id="cvv" inputmode="numeric" maxlength="4" placeholder="***"></div>
+            </div>
+          </div>
+
+          <label class="radio">
+            <span><input type="radio" name="metodo" value="Transferencia" /> Transferencia bancaria (PSE)</span>
+            <span>Sin costo adicional</span>
+          </label>
+
+          <label class="radio">
+            <span><input type="radio" name="metodo" value="Contraentrega" /> Pago contraentrega</span>
+            <span>Disponible en zonas seleccionadas</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="carrito compras jeamaur.html"><button class="btn btn-secondary" type="button" onclick="history.back()">Volver</button></a>
+        <a href="Finalizar_compra_listo.html"><button id="continuar" onclick="window.location.href='Finalizar compra.html'">Continuar</button></a>
+
+      </div>
+    </section>
+
+    <!-- DERECHA: resumen -->
+    
+
+      <div class="summary-total">
+        <span>Resumen de pedido: 0$</span>
+        <span id="total"> </span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // En pago con tarjeta, mostrar/ocultar campos (simple)
+    const radios = document.querySelectorAll('input[name="metodo"]');
+    const cardBox = document.getElementById('cardBox');
+    radios.forEach(r => r.addEventListener('change', () => {
+      cardBox.style.display = (document.querySelector('input[name="metodo"]:checked').value === 'Tarjeta') ? 'block' : 'none';
+    }));
+
+    
+  // En pago con tarjeta, mostrar/ocultar campos (simple)
+  const radios = document.querySelectorAll('input[name="metodo"]');
+  const cardBox = document.getElementById('cardBox');
+  radios.forEach(r => r.addEventListener('change', () => {
+    cardBox.style.display = (document.querySelector('input[name="metodo"]:checked').value === 'Tarjeta') ? 'block' : 'none';
+  }));
+
+  // Redirigir al paso siguiente
+  document.getElementById('continuar').addEventListener('click', () => {
+    const correo = document.getElementById('correo').value.trim();
+    if (!correo) { alert('Por favor ingresa tu correo.'); return; }
+    window.location.href = "Finalizar compra.html";
+  });
+
+</script>
+</body>
+</html>

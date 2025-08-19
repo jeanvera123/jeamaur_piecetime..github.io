@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAIGNOIRE 41MM - Jeamaur Piecetimes</title>
+    <link rel="stylesheet" href="venta-cartier.css" />
+    <link rel="stylesheet" href="estilosbase.css" />
+    <link rel="icon" type="image/png" href="https://img.icons8.com/m_outlined/512/FFFFFF/clock.png">
+    <style>
+        .product-page-container {
+            display: flex;
+            gap: 50px;
+            padding: 60px 5%;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .product-image {
+            flex-basis: 40%;
+            max-width: 500px;
+        }
+
+        .product-image img {
+            width: 108%;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .product-details {
+            flex-basis: 50%;
+            max-width: 600px;
+        }
+
+        .product-details h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .product-details .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+
+        .product-details .shipping-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .shipping-info img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .quantity-selector button {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 5px 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .quantity-selector span {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .action-buttons button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .action-buttons .add-to-cart {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .action-buttons .add-to-cart:hover {
+            background-color: #1a2c42;
+        }
+        
+        .action-buttons .buy-now {
+            background-color: #f4f3f3;
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+        }
+
+        .action-buttons .buy-now:hover {
+            background-color: #e0e0e0;
+        }
+
+        .recommended-products {
+            text-align: center;
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        .recommended-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .product-page-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .product-image, .product-details {
+                flex-basis: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-header">
+            <a href="index.html">
+                <img src="https://i.postimg.cc/MHN3fXVN/logo1.png" alt="Logo de Jeamaur" style="width: 150px; height: auto;" />
+            </a>
+        </div>
+        <div class="search-user">
+            <input type="text" placeholder="Buscar..." />
+            <img src="https://cdn-icons-png.flaticon.com/512/263/263142.png" alt="Icono de usuario" />
+            <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Icono de carrito de compras" />
+            <button id="dark-mode-toggle" aria-label="Alternar modo oscuro">🌙</button>
+        </div>
+    </header>
+
+    <nav class="menu">
+        <a class="rolex" href="rolex1.html">ROLEX</a>
+        <a href="cartier.html">CARTIER</a>
+        <a href="Hublot.html">HUBLOT</a>
+        <a href="Piguet.Html">PIGUET</a>
+        <a href="Panerai.html">PANERAI</a>
+        <a href="Patek phillipe.html">PATEK PHILLIPE</a>
+    </nav>
+    
+    <main class="product-page-container">
+        <div class="product-image">
+            <img src="https://content.thewosgroup.com/productimage/17311458/17311458_1.jpg" alt="20,850.00" />
+        </div>
+        <div class="product-details">
+            <h1>BAIGNOIRE 41MM </h1>
+            <div class="price">$ 155.000</div>
+            <p>ENVIO CALCULADO AL FINALIZAR LA COMPRA</p>
+            <div class="shipping-info">
+                <img src="https://cdn-icons-png.flaticon.com/512/2936/2936236.png" alt="Icono de camión de envío" />
+                <span>ENTREGA ESTIMADA: 6-7 DIAS LABORALES</span>
+            </div>
+
+            <div class="quantity-selector">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <div class="action-buttons">
+                <a href="carrito compras jeamaur.html"><button class="add-to-cart">AÑADIR AL CARRITO</button>
+                <a href="pago_listo.html"><button class="buy-now">COMPRAR</button>
+            </div>
+        </div>
+    </main>
+
+    <section class="carousel-container">
+        <h2>PRODUCTOS RECOMENDADOS</h2>
+        <div class="carousel-track">
+            <div class="carousel-slide producto">
+                <a href="carrusel3.html"><img src="https://www.bijouxmedusa.com/cdn/shop/products/40mm-cartier-santos-100-xl-iced-montre-stainless-bijoux-medusa-homme-quebec-canada-321_800x.jpg?v=1590604165" alt="Reloj Cartier Santos con correa de acero." /><p>CARTIER SANTOS</p></a>
+                <button class="btn-ai generate-desc-btn">✨ Generar Descripción</button>
+            </div>
+            <div class="carousel-slide producto">
+                <a href="carrusel5.html"><img src="https://saphirjoyeros.com/wp-content/uploads/2021/11/301PM1780RX.jpg" alt="Reloj Hublot Big Bang con caja dorada y correa negra." /><p>HUBLOT BIG BANG</p></a>
+                <button class="btn-ai generate-desc-btn">✨ Generar Descripción</button>
+            </div>
+            <div class="carousel-slide producto">
+                <a href="carrusel1.html"><img src="https://www.bijouxmedusa.com/cdn/shop/files/37mm-audemars-piguet-royal-oak-lady-15451or-montre-or-rose-bijoux-medusa-femme-quebec-canada-226_600x.jpg?v=1707445329" /><p>AUDEMARS PIGUET ROYAL OAK</p></a>
+                <button class="btn-ai generate-desc-btn">✨ Generar Descripción</button>
+            </div>
+            <div class="carousel-slide producto">
+                <a href="carrusel2.html"><img src="https://img.chrono24.com/images/uhren/sehn0du7wods-mtzxeffz6mwt58axo27yxpgo-ExtraLarge.jpg" alt="Reloj Rolex President Day-Date con esfera chocolate." /><p>ROLEX PRESIDENT DAY-DATE</p></a>
+                <button class="btn-ai generate-desc-btn">✨ Generar Descripción</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo-footer">
+            <h3>Jeamaur Piecetimes</h3>
+            <a href="index.html"><img src="https://i.postimg.cc/MHN3fXVN/logo1.png" alt="Logo de Jeamaur" style="width: 200px; height: auto;" /></a>
+            <div class="social-icons">
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" style="width: 24px; height: 24px;"></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram" style="width: 24px; height: 24px;"></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="Twitter" style="width: 24px; height: 24px;"></a>
+            </div>
+        </div>
+        <div>
+            <h3>Enlaces Rápidos</h3>
+            <a href="index.html">Inicio</a>
+            <a href="#">Colección</a>
+            <a href="#">Accesorios</a>
+            <a href="contactos.html">Contacto</a>
+        </div>
+        <div>
+            <h3>Atención al Cliente</h3>
+            <a href="preguntas frecuentes.html">Preguntas Frecuentes</a>
+            <a href="devoluciones.html">Envíos y Devoluciones</a>
+            <a href="politica de privacidad.html">Política de Privacidad</a>
+        </div>
+        <p class="copyright">© 2025 Jeamaur Piecetimes. Todos los derechos reservados.</p>
+    </footer>
+    
+    <div id="chatbot-container">
+        <div id="chatbot-toggle" role="button" aria-label="Abrir chat de ayuda">
+            <span id="chatbot-icon">💬</span>
+        </div>
+        <div id="chatbot-window" role="dialog" aria-labelledby="chatbot-header">
+            <div id="chatbot-header">✨ Asistente Virtual con Gemini</div>
+            <div id="chatbot-messages"></div>
+            <div id="chatbot-input-container">
+                <input type="text" id="chatbot-input" placeholder="Pregúntale a la IA...">
+                <button id="chatbot-send" aria-label="Enviar mensaje">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="ai-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <h3 id="modal-title">Descripción Generada por IA</h3>
+            <div id="modal-body"></div>
+            <button class="btn-ai" id="copy-desc-btn" style="display:none;">Copiar Texto</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const body = document.body;
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+            if (isDarkMode) {
+                body.classList.add('dark-mode');
+                darkModeToggle.textContent = '☀️';
+            } else {
+                darkModeToggle.textContent = '🌙';
+            }
+
+            darkModeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                const isNowDarkMode = body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isNowDarkMode);
+                darkModeToggle.textContent = isNowDarkMode ? '☀️' : '🌙';
+            });
+            const API_KEY = "";
+            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+            async function callGeminiAPI(prompt) {
+                const payload = {
+                    contents: [{
+                        parts: [{ text: prompt }]
+                    }]
+                };
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        throw new Error(`Error en la API: ${response.statusText}`);
+                    }
+                    const result = await response.json();
+                    if (result.candidates && result.candidates.length > 0) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        return "No se pudo obtener una respuesta de la IA. Inténtalo de nuevo.";
+                    }
+                } catch (error) {
+                    console.error("Error al llamar a la API de Gemini:", error);
+                    return "Hubo un problema de conexión con la IA. Revisa la consola para más detalles.";
+                }
+            }
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            if (chatbotToggle) {
+                const chatbotWindow = document.getElementById('chatbot-window');
+                const messagesContainer = document.getElementById('chatbot-messages');
+                const input = document.getElementById('chatbot-input');
+                const sendButton = document.getElementById('chatbot-send');
+                chatbotToggle.addEventListener('click', () => {
+                    chatbotWindow.classList.toggle('hidden');
+                    if(!chatbotWindow.classList.contains('hidden')) { input.focus(); }
+                });
+                const addMessage = (text, sender) => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `chat-message ${sender}-message`;
+                    if (sender === 'bot' && messagesContainer.querySelector('.loading-message')) {
+                        messagesContainer.querySelector('.loading-message').remove();
+                    }
+                    messageDiv.textContent = text;
+                    messagesContainer.appendChild(messageDiv);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                };
+                const addLoadingMessage = () => {
+                    const loadingDiv = document.createElement('div');
+                    loadingDiv.className = 'chat-message bot-message loading-message';
+                    loadingDiv.innerHTML = '<div class="spinner" style="width:20px; height:20px; margin: 0;"></div>';
+                    messagesContainer.appendChild(loadingDiv);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                };
+                const handleSend = async () => {
+                    const userInput = input.value.trim();
+                    if (userInput) {
+                        addMessage(userInput, 'user');
+                        input.value = '';
+                        sendButton.disabled = true;
+                        addLoadingMessage();
+                        const prompt = `Eres un asistente de ventas experto y amigable para 'Jeamaur Piecetimes', una prestigiosa tienda de relojes de lujo. Tus respuestas deben ser concisas, amables y profesionales. Las marcas que manejamos son Rolex, Cartier, Hublot, Piguet, Panerai y Patek Philippe. Responde a la siguiente pregunta del cliente: "${userInput}"`;
+                        const botResponse = await callGeminiAPI(prompt);
+                        addMessage(botResponse, 'bot');
+                        sendButton.disabled = false;
+                        input.focus();
+                    }
+                };
+                sendButton.addEventListener('click', handleSend);
+                input.addEventListener('keypress', (e) => { if (e.key === 'Enter') { handleSend(); } });
+                setTimeout(() => {
+                    addMessage("¡Hola! Soy tu asistente virtual potenciado por Gemini. ¿Cómo puedo ayudarte a encontrar tu reloj perfecto hoy?", 'bot');
+                }, 1500);
+            }
+            const modal = document.getElementById('ai-modal');
+            const modalBody = document.getElementById('modal-body');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const generateDescBtns = document.querySelectorAll('.generate-desc-btn');
+            const copyDescBtn = document.getElementById('copy-desc-btn');
+            generateDescBtns.forEach(button => {
+                button.addEventListener('click', async (e) => {
+                    const productCard = e.target.closest('.producto');
+                    const productName = productCard.querySelector('p').textContent;
+                    modal.classList.add('visible');
+                    modalBody.innerHTML = '<div class="spinner"></div>';
+                    copyDescBtn.style.display = 'none';
+                    const prompt = `Actúa como un copywriter de marketing de lujo. Genera una descripción de producto evocadora y persuasiva de 2 a 3 frases para el siguiente reloj: "${productName}". Destaca su elegancia, herencia y exclusividad para atraer a un comprador de alto poder adquisitivo.`;
+                    const description = await callGeminiAPI(prompt);
+                    modalBody.textContent = description;
+                    copyDescBtn.style.display = 'block';
+                });
+            });
+            modalCloseBtn.addEventListener('click', () => {
+                modal.classList.remove('visible');
+            });
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('visible');
+                }
+            });
+            copyDescBtn.addEventListener('click', () => {
+                const textToCopy = modalBody.textContent;
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                textArea.remove();
+                alert('Descripción copiada al portapapeles!');
+            });
+        });
+    </script>
+</body>
+</html>
